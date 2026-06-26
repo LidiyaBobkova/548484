@@ -1,0 +1,287 @@
+/* ============================================
+   СТРАНИЦА "КОНТАКТЫ" — с микро-акцентами
+   ============================================ */
+
+.contacts-header {
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.contacts-header::after {
+  content: '♡';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  font-size: 0.6rem;
+  color: var(--accent);
+  opacity: 0.2;
+}
+
+.contacts-header h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.contacts-header h1 .accent {
+  color: var(--accent-dark);
+}
+
+.contacts-header p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+/* ----- Основная сетка ----- */
+.contacts-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+/* ----- Контактная информация ----- */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info .card {
+  padding: 24px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-item .icon {
+  font-size: 1.2rem;
+  width: 36px;
+  text-align: center;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.contact-item .info {
+  flex: 1;
+}
+
+.contact-item .label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.contact-item .value {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.contact-item .micro-heart {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.4rem;
+  color: var(--accent);
+  opacity: 0.1;
+}
+
+/* ----- Социальные сети ----- */
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  transition: all var(--transition);
+  border: 1px solid transparent;
+}
+
+.social-links a:hover {
+  background: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+/* ----- Карта (заглушка) ----- */
+.map-placeholder {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--accent-light);
+  padding: 32px;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.map-placeholder .icon {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.map-placeholder .micro-heart {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 0.5rem;
+  color: var(--accent);
+  opacity: 0.15;
+}
+
+/* ----- Форма ----- */
+.contact-form .card {
+  padding: 32px;
+}
+
+.contact-form .card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.contact-form .card .subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.form-group label .required {
+  color: #e74c6f;
+  margin-left: 2px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 16px;
+  background: var(--bg-page);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(181, 208, 232, 0.15);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+  border-color: #e74c6f;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ----- Ошибки ----- */
+.error-message {
+  color: #e74c6f;
+  font-size: 0.8rem;
+  margin-top: 3px;
+  display: none;
+}
+
+.error-message.show {
+  display: block;
+}
+
+/* ----- Успех ----- */
+.success-message {
+  background: var(--accent-light);
+  color: var(--text-primary);
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--accent);
+  margin-top: 14px;
+  display: none;
+  animation: fadeUp 0.4s ease;
+  font-size: 0.95rem;
+}
+
+.success-message.show {
+  display: block;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 992px) {
+  .contacts-wrapper {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .contacts-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form .card {
+    padding: 20px;
+  }
+
+  .contact-item {
+    padding: 6px 0;
+  }
+
+  .contact-item .micro-heart {
+    display: none;
+  }
+}

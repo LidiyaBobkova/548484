@@ -1,0 +1,206 @@
+/* ============================================
+   СТРАНИЦА "О НАС" — с микро-акцентами
+   ============================================ */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  margin: 40px 0 60px;
+  position: relative;
+}
+
+.about-hero::before {
+  content: '♡';
+  position: absolute;
+  top: -20px;
+  right: 20%;
+  font-size: 0.8rem;
+  color: var(--accent);
+  opacity: 0.15;
+}
+
+.about-image {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--accent-light);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: var(--text-muted);
+  position: relative;
+  border-left: 3px solid var(--accent);
+}
+
+.about-image .micro-heart {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  font-size: 0.6rem;
+  color: var(--accent);
+  opacity: 0.2;
+}
+
+.about-content h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.about-content h1 .accent {
+  color: var(--accent-dark);
+}
+
+.about-content .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.8;
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+}
+
+.about-content p {
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+/* ----- Статистика ----- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 40px 0;
+}
+
+.stat-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  transition: all var(--transition);
+  position: relative;
+  border-top: 2px solid var(--accent);
+}
+
+.stat-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-item .micro-heart {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 0.4rem;
+  color: var(--accent);
+  opacity: 0.15;
+}
+
+.stat-number {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  line-height: 1.2;
+}
+
+.stat-number .accent-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 2px;
+  opacity: 0.3;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+/* ----- Достижения ----- */
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  transition: all var(--transition);
+}
+
+.achievement:hover {
+  border-left-color: var(--accent-dark);
+  padding-left: 22px;
+}
+
+.achievement .icon {
+  font-size: 1.4rem;
+  opacity: 0.8;
+}
+
+.achievement .text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.achievement .text strong {
+  color: var(--text-primary);
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 992px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .about-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+  }
+
+  .stat-item {
+    padding: 14px 12px;
+  }
+
+  .achievements {
+    grid-template-columns: 1fr;
+  }
+}

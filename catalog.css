@@ -1,0 +1,310 @@
+/* ============================================
+   КАТАЛОГ — с микро-акцентами
+   ============================================ */
+
+.catalog-header {
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.catalog-header .ribbon {
+  margin-bottom: 8px;
+}
+
+.catalog-header h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.catalog-header h1 .accent {
+  color: var(--accent-dark);
+}
+
+.catalog-header .subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+/* ----- Фильтры (чипсы) ----- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 12px 0 16px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.filters::after {
+  content: '♡';
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  font-size: 0.6rem;
+  color: var(--accent);
+  opacity: 0.2;
+}
+
+.filter-btn {
+  padding: 6px 18px;
+  border-radius: 40px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  box-shadow: 0 2px 12px rgba(181, 208, 232, 0.3);
+}
+
+/* ----- Сетка товаров ----- */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+/* ----- Карточка товара с акцентами ----- */
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-left: 3px solid var(--accent);
+  padding-left: 0;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-left-color: var(--accent-dark);
+}
+
+/* Микро-сердечко в углу */
+.product-card .micro-heart {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 0.6rem;
+  color: var(--accent);
+  opacity: 0.15;
+  transition: opacity var(--transition);
+  z-index: 2;
+}
+
+.product-card:hover .micro-heart {
+  opacity: 0.6;
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1 / 0.85;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  color: var(--text-muted);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image .placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.product-image .placeholder span {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.product-image .category-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--bg-card);
+  padding: 2px 12px;
+  border-radius: 40px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.5px;
+}
+
+.product-info {
+  padding: 16px 20px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+/* Акцентная полоска слева от названия */
+.product-info .accent-line {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 2px;
+  height: 20px;
+  background: var(--accent);
+  opacity: 0.2;
+}
+
+.product-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-left: 12px;
+}
+
+.product-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex: 1;
+  padding-left: 12px;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-top: 4px;
+  padding-left: 12px;
+}
+
+.product-card .btn {
+  margin-top: 12px;
+  width: 100%;
+}
+
+/* ----- Статистика ----- */
+.catalog-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 0 4px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.catalog-stats .count {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.catalog-stats .micro-heart {
+  font-size: 0.5rem;
+  opacity: 0.3;
+}
+
+/* ----- Кнопка "Показать еще" ----- */
+.load-more-container {
+  text-align: center;
+  padding: 20px 0 8px;
+  position: relative;
+}
+
+.load-more-container::before {
+  content: '♡';
+  display: block;
+  font-size: 0.5rem;
+  color: var(--accent);
+  opacity: 0.2;
+  margin-bottom: 8px;
+}
+
+.load-more-container .btn {
+  min-width: 200px;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 768px) {
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .catalog-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .filters {
+    gap: 6px;
+    padding: 8px 0 12px;
+  }
+
+  .filter-btn {
+    padding: 4px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalog-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .product-info {
+    padding: 12px 14px 16px;
+  }
+
+  .product-title {
+    font-size: 0.9rem;
+    padding-left: 8px;
+  }
+
+  .product-desc {
+    font-size: 0.75rem;
+    padding-left: 8px;
+  }
+
+  .product-price {
+    font-size: 1rem;
+    padding-left: 8px;
+  }
+
+  .product-image .category-tag {
+    font-size: 0.5rem;
+    padding: 2px 8px;
+  }
+
+  .product-card .micro-heart {
+    top: 10px;
+    right: 12px;
+    font-size: 0.5rem;
+  }
+}

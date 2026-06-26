@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — Чистый лист</title>
+    <meta name="description" content="Каталог эксклюзивных канцтоваров: ручки, блокноты, наборы и аксессуары.">
+    <meta name="theme-color" content="#b5d0e8">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="catalog.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ===== ЛЕТАЮЩИЕ ПЕРЬЯ ===== -->
+    <div class="floating-feathers">
+        <span class="feather">🪶</span>
+        <span class="feather">🪶</span>
+        <span class="feather">🪶</span>
+        <span class="feather">🪶</span>
+        <span class="feather">🪶</span>
+        <span class="feather">🪶</span>
+        <span class="feather">🪶</span>
+        <span class="feather">🪶</span>
+    </div>
+
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="heart">♡</span>
+                Чистый <span class="accent">лист</span>
+                <span class="sparkle">✦</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" class="active">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="icon">🌙</span> Тёмная
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="catalog-header">
+            <span class="ribbon">✦ коллекция ✦</span>
+            <h1>Каталог <span class="accent">товаров</span></h1>
+            <p class="subtitle">Эксклюзивные канцтовары для творчества и вдохновения</p>
+            <div class="accent-stripe" style="max-width: 400px; margin: 12px 0;"></div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="ручки">🖊️ Ручки</button>
+            <button class="filter-btn" data-filter="блокноты">📓 Блокноты</button>
+            <button class="filter-btn" data-filter="наборы">🎁 Наборы</button>
+            <button class="filter-btn" data-filter="аксессуары">✏️ Аксессуары</button>
+        </div>
+
+        <div class="catalog-stats">
+            <span>Показано: <span class="count" id="catalogCount">0</span> товаров</span>
+            <span class="ribbon" style="font-size:0.55rem;">✨ эксклюзив ✨</span>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+        <div class="load-more-container">
+            <div class="accent-stripe" style="max-width: 300px; margin: 0 auto 16px;"></div>
+            <button class="btn btn-primary" id="loadMoreBtn">🪶 Показать ещё</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 <span class="heart">♡</span> Чистый лист — эксклюзивная канцелярия</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+/* ============================================
+   ГЛОБАЛЬНЫЕ СТИЛИ И ПЕРЕМЕННЫЕ
+   ============================================ */
+
+:root {
+  /* Светлая тема (пастельно-голубая) — теперь более насыщенная */
+  --bg-page: #f0f7fe;
+  --bg-card: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --text-primary: #1a2a3a;
+  --text-secondary: #4a6a80;
+  --text-muted: #7a9aaa;
+  --accent: #b5d8f0;
+  --accent-dark: #7ab0d4;
+  --accent-light: #dcecf7;
+  --accent-hover: #6a9ec4;
+  --accent-glow: rgba(122, 176, 212, 0.3);
+  --border: #cce0ee;
+  --shadow: 0 8px 30px rgba(122, 176, 212, 0.2);
+  --shadow-hover: 0 12px 40px rgba(122, 176, 212, 0.3);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-page: #101a26;
+  --bg-card: #1a2636;
+  --bg-header: rgba(20, 30, 44, 0.92);
+  --text-primary: #eaf0f8;
+  --text-secondary: #90aac0;
+  --text-muted: #5a7a90;
+  --accent: #5a8eb0;
+  --accent-dark: #4a7aa0;
+  --accent-light: #1a2a40;
+  --accent-hover: #6a9ec4;
+  --accent-glow: rgba(74, 122, 160, 0.3);
+  --border: #1a2a40;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color var(--transition), color var(--transition);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================
+   ЛЕТАЮЩЕЕ ПЕРО (анимированный фон)
+   ============================================ */
+
+.floating-feathers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.feather {
+  position: absolute;
+  font-size: 2.4rem;
+  opacity: 0.12;
+  animation: floatFeather 18s ease-in-out infinite;
+  color: var(--accent-dark);
+}
+
+.feather:nth-child(1) {
+  left: 5%;
+  top: 10%;
+  animation-delay: 0s;
+  font-size: 3rem;
+  opacity: 0.08;
+}
+.feather:nth-child(2) {
+  left: 15%;
+  top: 60%;
+  animation-delay: -3s;
+  font-size: 2rem;
+  opacity: 0.1;
+}
+.feather:nth-child(3) {
+  left: 30%;
+  top: 20%;
+  animation-delay: -6s;
+  font-size: 2.8rem;
+  opacity: 0.07;
+}
+.feather:nth-child(4) {
+  left: 50%;
+  top: 70%;
+  animation-delay: -9s;
+  font-size: 2.2rem;
+  opacity: 0.09;
+}
+.feather:nth-child(5) {
+  left: 70%;
+  top: 15%;
+  animation-delay: -12s;
+  font-size: 3.2rem;
+  opacity: 0.06;
+}
+.feather:nth-child(6) {
+  left: 85%;
+  top: 55%;
+  animation-delay: -15s;
+  font-size: 2.6rem;
+  opacity: 0.08;
+}
+.feather:nth-child(7) {
+  left: 42%;
+  top: 45%;
+  animation-delay: -4s;
+  font-size: 1.8rem;
+  opacity: 0.12;
+}
+.feather:nth-child(8) {
+  left: 92%;
+  top: 30%;
+  animation-delay: -8s;
+  font-size: 2rem;
+  opacity: 0.07;
+}
+
+@keyframes floatFeather {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.06;
+  }
+  25% {
+    transform: translate(40px, -30px) rotate(8deg) scale(1.05);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate(-20px, 20px) rotate(-5deg) scale(0.95);
+    opacity: 0.08;
+  }
+  75% {
+    transform: translate(30px, -10px) rotate(6deg) scale(1.02);
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.06;
+  }
+}
+
+/* ============================================
+   ШАПКА
+   ============================================ */
+
+header {
+  background: var(--bg-header);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo .heart {
+  color: var(--accent-dark);
+  font-size: 1.2rem;
+  animation: pulse-heart 2s ease-in-out infinite;
+}
+
+@keyframes pulse-heart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.logo .accent {
+  color: var(--accent-dark);
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--accent-dark);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover::after {
+  width: 60%;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: var(--accent-light);
+}
+
+.nav-links a.active {
+  color: var(--text-primary);
+  background: var(--accent);
+  font-weight: 600;
+}
+
+.nav-links a.active::after {
+  width: 60%;
+}
+
+.theme-toggle {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 18px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+/* ============================================
+   КНОПКИ
+   ============================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 32px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn .icon-small {
+  font-size: 0.8rem;
+  margin-right: 4px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-primary);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.btn-small {
+  padding: 8px 20px;
+  font-size: 0.85rem;
+}
+
+.btn-block {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ============================================
+   КАРТОЧКИ С АКЦЕНТАМИ — больше голубых полосок
+   ============================================ */
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px 20px 20px 24px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-dark);
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Голубая полоска внизу карточки */
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--accent-light));
+  opacity: 0.3;
+  transition: opacity var(--transition);
+}
+
+.card:hover::after {
+  opacity: 0.8;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-left-color: var(--accent-hover);
+  padding-left: 28px;
+}
+
+.card .micro-heart-corner {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 0.65rem;
+  color: var(--accent-dark);
+  opacity: 0.15;
+  transition: opacity var(--transition);
+}
+
+.card:hover .micro-heart-corner {
+  opacity: 0.8;
+  animation: spinHeart 2s ease-in-out infinite;
+}
+
+@keyframes spinHeart {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.3) rotate(10deg); }
+}
+
+/* ============================================
+   МИКРО-АКЦЕНТЫ
+   ============================================ */
+
+/* Лента-акцент (теперь с градиентом) */
+.ribbon {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  color: var(--text-primary);
+  padding: 3px 18px;
+  border-radius: 40px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border: 1px solid var(--accent-dark);
+  box-shadow: 0 2px 8px var(--accent-glow);
+  margin-bottom: 12px;
+}
+
+/* Точка-разделитель */
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-dark);
+  margin: 0 8px;
+  opacity: 0.5;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* Микро-сердечко (теперь ярче) */
+.micro-heart {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--accent-dark);
+  opacity: 0.6;
+  margin: 0 4px;
+  transition: opacity var(--transition);
+}
+
+.micro-heart:hover {
+  opacity: 1;
+  animation: pulseHeart 1s ease-in-out infinite;
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* Вертикальная направляющая (голубая полоска) */
+.accent-line {
+  width: 3px;
+  height: 30px;
+  background: linear-gradient(180deg, var(--accent-dark), var(--accent));
+  display: inline-block;
+  margin-right: 12px;
+  opacity: 0.5;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+/* Горизонтальная декоративная полоска */
+.accent-stripe {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-dark), var(--accent), var(--accent-dark), transparent);
+  margin: 20px 0;
+  opacity: 0.3;
+  border-radius: 2px;
+}
+
+/* Декоративная линия */
+.decor-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.decor-line .line {
+  flex: 1;
+  max-width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-dark));
+  border-radius: 2px;
+}
+
+.decor-line .line.right {
+  background: linear-gradient(90deg, var(--accent-dark), transparent);
+}
+
+.decor-line .heart {
+  color: var(--accent-dark);
+  font-size: 1.2rem;
+  opacity: 0.6;
+  animation: pulseHeart 2s ease-in-out infinite;
+}
+
+/* ============================================
+   ЗАГОЛОВКИ С АКЦЕНТАМИ
+   ============================================ */
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-title .accent {
+  color: var(--accent-dark);
+  position: relative;
+}
+
+.section-title .accent::after {
+  content: '♡';
+  font-size: 0.7rem;
+  position: absolute;
+  top: -10px;
+  right: -20px;
+  opacity: 0.5;
+  animation: pulseHeart 2s ease-in-out infinite;
+}
+
+.section-title::before {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-dark));
+  margin: 0 auto 12px;
+  opacity: 0.3;
+}
+
+/* ============================================
+   ДОПОЛНИТЕЛЬНЫЕ МИЛЫЕ ДЕТАЛИ
+   ============================================ */
+
+.sparkle {
+  display: inline-block;
+  font-size: 0.5rem;
+  color: var(--accent-dark);
+  opacity: 0.3;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+.bubble {
+  display: inline-block;
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  border-radius: 40px;
+  padding: 2px 14px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   ФУТЕР
+   ============================================ */
+
+footer {
+  margin-top: 80px;
+  padding: 32px 0;
+  text-align: center;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+  position: relative;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-dark), var(--accent), var(--accent-dark), transparent);
+  opacity: 0.3;
+}
+
+footer .heart {
+  color: var(--accent-dark);
+}
+
+/* ============================================
+   АНИМАЦИИ
+   ============================================ */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+
+  .nav-links a {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+  }
+
+  .theme-toggle {
+    align-self: center;
+    padding: 6px 14px;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+    justify-content: center;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-links a {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+}
